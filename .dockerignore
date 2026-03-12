@@ -1,0 +1,32 @@
+# Dataset folders (not needed in container)
+covid/
+non-covid/
+normal/
+
+# Training artifacts
+*.ipynb
+train_fixed.py
+fix_class_imbalance.py
+train_model.ipynb
+lung_disease_training.ipynb
+
+# Model duplicates (only keep best_lung_model.keras)
+lung_disease_model.h5
+lung_disease_model.keras
+lung_disease_weights.weights.h5
+best_model_fixed.keras
+
+# Images (not needed for inference)
+sample_before.png
+sample_after.png
+sample_predictions.png
+confusion_matrix.png
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Misc
+gg
+.git/
+.gitignore

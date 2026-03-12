@@ -1,0 +1,21 @@
+{
+  "classes": [
+    "covid",
+    "non-covid",
+    "normal"
+  ],
+  "num_classes": 3,
+  "image_size": 224,
+  "test_accuracy": 0.861495852470398,
+  "test_loss": 0.39413562417030334,
+  "architecture": "EfficientNetB0",
+  "input_range": "[0, 255] \u2014 EfficientNet built-in preprocessing",
+  "training": {
+    "phase1_epochs": 20,
+    "phase2_epochs": 30,
+    "phase1_lr": 0.001,
+    "phase2_lr": 1e-05,
+    "batch_size": 16,
+    "dropout": 0.5
+  }
+}

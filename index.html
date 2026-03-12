@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description"
+        content="AI-powered chest X-ray comparison tool for tracking lung pathology changes over time">
+    <title>Super Lung Change Tracker | AI-Powered X-Ray Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=4">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- ============ HEADER ============ -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo" id="logoBtn">
+                    <div class="logo-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v20" />
+                            <path d="M8 8c-3-2-6-1-6 4v3c0 3 2 5 5 5h1c2 0 3-1 3-3V6c0-2-1-3-3-4z" />
+                            <path d="M16 8c3-2 6-1 6 4v3c0 3-2 5-5 5h-1c-2 0-3-1-3-3V6c0-2 1-3 3-4z" />
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Super Lung Tracker</h1>
+                        <p>AI-Powered Analysis</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <label class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                        <input type="checkbox" id="themeCheckbox">
+                        <span class="toggle-track">
+                            <span class="toggle-icon sun">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="5" />
+                                    <line x1="12" y1="1" x2="12" y2="3" />
+                                    <line x1="12" y1="21" x2="12" y2="23" />
+                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                                    <line x1="1" y1="12" x2="3" y2="12" />
+                                    <line x1="21" y1="12" x2="23" y2="12" />
+                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                                </svg>
+                            </span>
+                            <span class="toggle-thumb"></span>
+                            <span class="toggle-icon moon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                                </svg>
+                            </span>
+                        </span>
+                    </label>
+                    <button class="btn btn-primary" id="resetBtn">New Analysis</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ============ MAIN CONTENT ============ -->
+        <main class="main-content">
+
+            <!-- ======= SCREEN 1: LANDING ======= -->
+            <section class="landing-section" id="landingSection">
+                <div class="landing-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v20" />
+                        <path d="M8 8c-3-2-6-1-6 4v3c0 3 2 5 5 5h1c2 0 3-1 3-3V6c0-2-1-3-3-4z" />
+                        <path d="M16 8c3-2 6-1 6 4v3c0 3-2 5-5 5h-1c-2 0-3-1-3-3V6c0-2 1-3 3-4z" />
+                    </svg>
+                </div>
+                <h1>Super Lung Change Tracker</h1>
+                <p class="subtitle">AI-Powered X-Ray Analysis System</p>
+                <div class="landing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </section>
+
+            <!-- ======= SCREEN 2: UPLOAD ======= -->
+            <section class="upload-section" id="uploadSection" hidden>
+                <div class="section-header">
+                    <h2>Upload X-Ray Images</h2>
+                    <p>Compare chest X-rays taken at different times to detect subtle changes, monitor treatment
+                        response, and track anomalies.</p>
+                </div>
+
+                <div class="upload-grid">
+                    <!-- Before Card -->
+                    <div class="upload-card" id="beforeUpload">
+                        <div class="upload-label">
+                            <span class="label-badge">BEFORE</span>
+                            <span class="label-text">Initial X-Ray</span>
+                        </div>
+                        <div class="upload-zone" id="beforeZone">
+                            <input type="file" id="beforeInput" accept="image/*" hidden>
+                            <div class="upload-placeholder" id="beforePlaceholder">
+                                <div class="upload-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                        <polyline points="17 8 12 3 7 8" />
+                                        <line x1="12" y1="3" x2="12" y2="15" />
+                                    </svg>
+                                </div>
+                                <p class="upload-text">Click to upload or drag & drop</p>
+                                <p class="upload-hint">PNG, JPG up to 10MB</p>
+                            </div>
+                            <div class="image-preview" id="beforePreview" hidden>
+                                <img id="beforeImage" alt="Before X-Ray">
+                                <div class="overlay-tint"></div>
+                                <div class="check-badge">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                        <polyline points="22 4 12 14.01 9 11.01" />
+                                    </svg>
+                                </div>
+                                <button class="remove-btn" data-target="before">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M18 6L6 18M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- After Card -->
+                    <div class="upload-card" id="afterUpload">
+                        <div class="upload-label">
+                            <span class="label-badge">AFTER</span>
+                            <span class="label-text">Follow-up X-Ray</span>
+                        </div>
+                        <div class="upload-zone" id="afterZone">
+                            <input type="file" id="afterInput" accept="image/*" hidden>
+                            <div class="upload-placeholder" id="afterPlaceholder">
+                                <div class="upload-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                        <polyline points="17 8 12 3 7 8" />
+                                        <line x1="12" y1="3" x2="12" y2="15" />
+                                    </svg>
+                                </div>
+                                <p class="upload-text">Click to upload or drag & drop</p>
+                                <p class="upload-hint">PNG, JPG up to 10MB</p>
+                            </div>
+                            <div class="image-preview" id="afterPreview" hidden>
+                                <img id="afterImage" alt="After X-Ray">
+                                <div class="overlay-tint"></div>
+                                <div class="check-badge">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                        <polyline points="22 4 12 14.01 9 11.01" />
+                                    </svg>
+                                </div>
+                                <button class="remove-btn" data-target="after">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M18 6L6 18M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analyze-action">
+                    <button class="btn btn-primary btn-lg" id="analyzeBtn" disabled>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                        </svg>
+                        Analyze Changes
+                    </button>
+                </div>
+            </section>
+
+            <!-- ======= SCREEN 3: PROCESSING ======= -->
+            <section class="progress-section" id="progressSection" hidden>
+                <div class="progress-card">
+                    <div class="glow-orb"></div>
+                    <div class="progress-header">
+                        <div class="spin-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                                <path d="M21 3v5h-5" />
+                                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                                <path d="M3 21v-5h5" />
+                            </svg>
+                        </div>
+                        <h2>Analyzing X-Ray Images</h2>
+                    </div>
+
+                    <div class="progress-steps">
+                        <div class="progress-step" data-step="1">
+                            <div class="step-indicator">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                                <span class="step-num">1</span>
+                            </div>
+                            <span class="step-title">Image Preprocessing & Normalization</span>
+                            <div class="step-dots"><span></span><span></span><span></span></div>
+                        </div>
+                        <div class="progress-step" data-step="2">
+                            <div class="step-indicator">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                                <span class="step-num">2</span>
+                            </div>
+                            <span class="step-title">Lung Region Detection & Alignment</span>
+                            <div class="step-dots"><span></span><span></span><span></span></div>
+                        </div>
+                        <div class="progress-step" data-step="3">
+                            <div class="step-indicator">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                                <span class="step-num">3</span>
+                            </div>
+                            <span class="step-title">AI Change Detection Inference</span>
+                            <div class="step-dots"><span></span><span></span><span></span></div>
+                        </div>
+                        <div class="progress-step" data-step="4">
+                            <div class="step-indicator">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                                <span class="step-num">4</span>
+                            </div>
+                            <span class="step-title">Generating Clinical Report</span>
+                            <div class="step-dots"><span></span><span></span><span></span></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="analysisProgress" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-percent" id="progressPercent">0%</div>
+                </div>
+            </section>
+
+            <!-- ======= SCREEN 4: RESULTS ======= -->
+            <section class="results-section" id="resultsSection" hidden>
+
+                <!-- Assessment Card -->
+                <div class="assessment-card" id="assessmentCard">
+                    <div class="assessment-top">
+                        <div class="assessment-info">
+                            <div class="assessment-icon-wrap" id="assessmentIconWrap">
+                                <svg id="assessmentSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                    <polyline points="22 4 12 14.01 9 11.01" />
+                                </svg>
+                            </div>
+                            <div class="assessment-text">
+                                <h2>
+                                    <span id="assessmentTitle">Analysis Complete</span>
+                                    <span class="assessment-badge" id="assessmentBadge">IMPROVING</span>
+                                </h2>
+                                <p class="desc" id="assessmentDesc">Positive Response to Treatment Detected</p>
+                            </div>
+                        </div>
+                        <div class="confidence-meter">
+                            <div class="confidence-label">
+                                <span class="label">AI Confidence</span>
+                                <span class="value" id="confidenceValue">87%</span>
+                            </div>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" id="confidenceFill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison + Metrics Grid -->
+                <div class="results-grid">
+
+                    <!-- Comparison Card -->
+                    <div class="comparison-card">
+                        <div class="comparison-header">
+                            <h3>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                                    <circle cx="8.5" cy="8.5" r="1.5" />
+                                    <polyline points="21 15 16 10 5 21" />
+                                </svg>
+                                Image Comparison
+                            </h3>
+                            <div class="comparison-controls">
+                                <button class="toggle-btn active" data-mode="side">Side-by-Side</button>
+                                <button class="toggle-btn" data-mode="overlay">Overlay</button>
+                                <button class="toggle-btn" data-mode="heatmap">Heatmap</button>
+                            </div>
+                        </div>
+                        <div class="comparison-viewer" id="comparisonViewer">
+                            <!-- Side by Side View -->
+                            <div class="view-mode active" id="sideView">
+                                <div class="side-image">
+                                    <span class="image-label">BEFORE</span>
+                                    <img id="sideBeforeImg" alt="Before X-Ray">
+                                </div>
+                                <div class="side-image">
+                                    <span class="image-label">AFTER</span>
+                                    <img id="sideAfterImg" alt="After X-Ray">
+                                </div>
+                            </div>
+                            <!-- Overlay View -->
+                            <div class="view-mode" id="overlayView">
+                                <div class="overlay-container">
+                                    <img id="overlayBeforeImg" class="overlay-before" alt="Before X-Ray">
+                                    <img id="overlayAfterImg" class="overlay-after" alt="After X-Ray">
+                                    <div class="overlay-slider" id="overlaySlider">
+                                        <div class="slider-handle"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Heatmap View -->
+                            <div class="view-mode" id="heatmapView">
+                                <div class="heatmap-container">
+                                    <img id="heatmapBaseImg" alt="Base X-Ray">
+                                    <canvas id="heatmapCanvas"></canvas>
+                                </div>
+                                <div class="heatmap-legend">
+                                    <span>No Change</span>
+                                    <div class="legend-gradient"></div>
+                                    <span>Significant Change</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metrics Dashboard -->
+                    <div class="metrics-card">
+                        <div class="glow-orb"></div>
+                        <h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                            </svg>
+                            Metrics Dashboard
+                        </h3>
+                        <div class="metrics-list">
+                            <!-- Left Lung -->
+                            <div class="metric-item">
+                                <div class="metric-top">
+                                    <span class="metric-label">Left Lung Aeration</span>
+                                    <div class="metric-right">
+                                        <span class="metric-value" id="leftLungValue">+12%</span>
+                                        <span class="metric-status" id="leftLungStatus">Improving</span>
+                                    </div>
+                                </div>
+                                <div class="metric-bar">
+                                    <div class="metric-fill-base" id="leftLungBase" style="width:60%"></div>
+                                    <div class="metric-fill-change" id="leftLungFill" style="width:12%"></div>
+                                </div>
+                            </div>
+                            <!-- Right Lung -->
+                            <div class="metric-item">
+                                <div class="metric-top">
+                                    <span class="metric-label">Right Lung Aeration</span>
+                                    <div class="metric-right">
+                                        <span class="metric-value" id="rightLungValue">+8%</span>
+                                        <span class="metric-status" id="rightLungStatus">Improving</span>
+                                    </div>
+                                </div>
+                                <div class="metric-bar">
+                                    <div class="metric-fill-base" id="rightLungBase" style="width:55%"></div>
+                                    <div class="metric-fill-change" id="rightLungFill" style="width:8%"></div>
+                                </div>
+                            </div>
+                            <!-- Opacity -->
+                            <div class="metric-item">
+                                <div class="metric-top">
+                                    <span class="metric-label">Overall Opacity</span>
+                                    <div class="metric-right">
+                                        <span class="metric-value" id="opacityValue">-18%</span>
+                                        <span class="metric-status" id="opacityStatus">Clearing</span>
+                                    </div>
+                                </div>
+                                <div class="metric-bar">
+                                    <div class="metric-fill-base" id="opacityBase" style="width:70%"></div>
+                                    <div class="metric-fill-change" id="opacityFill" style="width:0%"></div>
+                                </div>
+                            </div>
+                            <!-- Nodule -->
+                            <div class="metric-item">
+                                <div class="metric-top">
+                                    <span class="metric-label">Nodule Activity</span>
+                                    <div class="metric-right">
+                                        <span class="metric-value stable" id="noduleValue">Stable</span>
+                                        <span class="metric-status" id="noduleStatus">No Change</span>
+                                    </div>
+                                </div>
+                                <div class="metric-bar">
+                                    <div class="metric-fill-base" id="noduleBase" style="width:30%"></div>
+                                    <div class="metric-fill-change" id="noduleFill" style="width:0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Report -->
+                <div class="details-card">
+                    <div class="details-header">
+                        <h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                                <polyline points="10 9 9 9 8 9" />
+                            </svg>
+                            Detailed Analysis Report
+                        </h3>
+                        <button class="btn btn-secondary" id="exportBtn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            Export Report (.txt)
+                        </button>
+                    </div>
+
+                    <div class="details-content">
+                        <div class="detail-section">
+                            <h4>Summary</h4>
+                            <p class="summary-text" id="reportSummary">Loading analysis results...</p>
+                        </div>
+                        <div class="detail-section">
+                            <h4>Key Findings</h4>
+                            <ul class="findings-list" id="findingsList">
+                                <!-- Populated dynamically -->
+                            </ul>
+                        </div>
+                        <div class="recommendations-panel">
+                            <h4>Recommendations</h4>
+                            <p id="reportRecommendations">Loading recommendations...</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- ============ FOOTER ============ -->
+        <footer class="footer">
+            <p>Super Lung Change Tracker &copy; 2026</p>
+            <p class="disclaimer">For research and educational purposes only. Not a diagnostic tool.</p>
+        </footer>
+    </div>
+
+    <script src="app.js?v=3"></script>
+</body>
+
+</html>

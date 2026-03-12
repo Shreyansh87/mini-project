@@ -1,0 +1,29 @@
+{
+  "model_version": "v2",
+  "classes": [
+    "covid",
+    "lung_cancer",
+    "non-covid",
+    "normal",
+    "pneumonia",
+    "tuberculosis"
+  ],
+  "num_classes": 6,
+  "image_size": 224,
+  "test_accuracy": 86.49,
+  "test_loss": 0.2771,
+  "total_images": 4994,
+  "train_images": 7884,
+  "test_images": 999,
+  "preprocessing": "EfficientNet built-in (no manual normalization)",
+  "architecture": "EfficientNetB0 + Dense(256) + Dense(128)",
+  "training": "Phase1: 15ep@0.001, Phase2: 15ep@1e-05",
+  "class_counts": {
+    "covid": 792,
+    "non-covid": 800,
+    "normal": 809,
+    "pneumonia": 500,
+    "tuberculosis": 450,
+    "lung_cancer": 1643
+  }
+}
